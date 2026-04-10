@@ -1,51 +1,60 @@
 # Gemini 3 Native Audio
 
 ## Overview
-Gemini 3 Native Audio is an advanced audio processing library aimed at providing developers with intuitive tools for audio manipulation in their applications. With a focus on efficiency and performance, this library supports various audio formats and offers powerful processing features, making it ideal for both casual and professional audio development.
+Gemini 3 Native Audio is a Python-based implementation of advanced audio processing agents using LiveKit and Google's Realtime models. It focuses on providing a high-performance, low-latency conversational experience with native audio capabilities.
 
 ## Features
-- **Multi-format support**: Works with popular audio formats like WAV, MP3, and FLAC.
-- **Real-time processing**: Enables low-latency audio processing for interactive applications.
-- **Simple API**: Easy to use functions for quick integration into projects.
-- **Extensive documentation**: Comprehensive guides and examples to help users get started quickly.
+- **Native Audio Support**: Leverages Google's latest Realtime models for high-fidelity audio interaction.
+- **LiveKit Integration**: Built on top of the LiveKit Agents framework for robust RTC connectivity.
+- **Built-in Tools**: Support for Google Search and Google Maps tools integrated directly into the assistant.
+- **Multilingual**: Capable of switching languages dynamically based on user input.
 
 ## Installation Instructions
-To install the Gemini 3 Native Audio library, follow these steps:
+To set up the Gemini 3 Native Audio agent, follow these steps:
 
 1. **Clone the repository**:
    ```bash
    git clone https://github.com/GhosTHaise/gemini-3-native-audio.git
-   ```
-2. **Navigate to the project directory**:
-   ```bash
    cd gemini-3-native-audio
    ```
-3. **Install dependencies** (if applicable):
+
+2. **Set up a virtual environment and install dependencies**:
    ```bash
-   npm install
+   uv sync
    ```
-4. **Build the project** (if required):
+
+3. **Configuration**:
+   Create a `.env.local` file in the root directory and add your credentials:
+
    ```bash
-   npm run build
+   # LiveKit Configuration
+   LIVEKIT_URL=<your-livekit-url>
+   LIVEKIT_API_KEY=<your-api-key>
+   LIVEKIT_API_SECRET=<your-api-secret>
+
+   # Google AI Configuration
+   GOOGLE_API_KEY=<your-google-api-key>
    ```
+
+   *Note: You can get your Google API key from the [Google AI Studio](https://aistudio.google.com/).*
 
 ## Usage Examples
-To use the Gemini 3 Native Audio library in your project, include it in your code as follows:
+To start the agent in development mode:
 
-```javascript
-const GeminiAudio = require('gemini-3-native-audio');
-
-// Initialize the audio processor
-const audioProcessor = new GeminiAudio.Processor();
-
-// Load an audio file
-audioProcessor.load('path/to/audiofile.mp3');
-
-// Process the audio
-audioProcessor.process();
+```bash
+uv run python agent.py dev
 ```
 
-## Documentation Links
-- [API Documentation](https://github.com/GhosTHaise/gemini-3-native-audio/docs/api)
-- [Usage Guides](https://github.com/GhosTHaise/gemini-3-native-audio/docs/guides) 
-- [Contributing](https://github.com/GhosTHaise/gemini-3-native-audio/blob/main/CONTRIBUTING.md)
+To run the agent server:
+
+```bash
+uv run python agent.py start
+```
+
+## Project Structure
+- `agent.py`: The main entry point containing the `Assistant` class and LiveKit server logic.
+- `pyproject.toml`: Project metadata and dependency definitions.
+- `.env.local`: Local environment configuration (not tracked by git).
+
+## Contributing
+Contributions are welcome! Please feel free to submit a Pull Request.
