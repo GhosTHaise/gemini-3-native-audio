@@ -57,4 +57,4 @@ uv run python agent.py start
 - `.env.local`: Local environment configuration (not tracked by git).
 
 ## Contributing
-Contributions are welcome! Please feel free to submit a Pull Request.
+Contributions are welcome! Please feel free to submit a Pull Request to improve this project 👌.
